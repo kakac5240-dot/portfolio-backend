@@ -54,14 +54,14 @@ class ProfileResource extends Resource
                         ->label('Présentation courte')
                         ->rows(4)
                         ->columnSpanFull(),
-                    Forms\Components\FileUpload::make('photo')
-                        ->label('Photo')
-                        ->image()
-                        ->directory('profile'),
-                    Forms\Components\FileUpload::make('cv_path')
-                        ->label('CV (PDF)')
-                        ->acceptedFileTypes(['application/pdf'])
-                        ->directory('cv'),
+                    Forms\Components\TextInput::make('photo')
+                        ->label('Photo (lien)')
+                        ->maxLength(255)
+                        ->helperText('Colle le lien de l\'image (Cloudinary…) ou un chemin comme /images/photo.png'),
+                    Forms\Components\TextInput::make('cv_path')
+                        ->label('CV (lien du PDF)')
+                        ->maxLength(255)
+                        ->helperText('Lien du PDF (Google Drive, Cloudinary…)'),
                 ])
                 ->columns(2),
             Forms\Components\Section::make('À propos')
@@ -100,9 +100,9 @@ class ProfileResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('photo')
+                Tables\Columns\TextColumn::make('photo')
                     ->label('Photo')
-                    ->circular(),
+                    ->limit(40),
                 Tables\Columns\TextColumn::make('full_name')
                     ->label('Nom')
                     ->searchable(),

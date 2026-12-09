@@ -4,11 +4,11 @@ namespace App\Models;
 
 use App\Models\Concerns\Displayable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Concerns\HasMediaUrls;
 
 class Testimonial extends Model
 {
-    use Displayable;
+    use Displayable, HasMediaUrls;
 
     protected $fillable = [
         'author_name',
@@ -27,6 +27,6 @@ class Testimonial extends Model
 
     public function getPhotoUrlAttribute(): ?string
     {
-        return $this->photo ? Storage::disk('public')->url($this->photo) : null;
+        return $this->mediaUrl($this->photo);
     }
 }

@@ -37,10 +37,10 @@ class TestimonialResource extends Resource
                 ->rows(4)
                 ->columnSpanFull()
                 ->required(),
-            Forms\Components\FileUpload::make('photo')
-                ->label('Photo')
-                ->image()
-                ->directory('testimonials'),
+            Forms\Components\TextInput::make('photo')
+                ->label('Photo (lien)')
+                ->maxLength(255)
+                ->helperText('Colle le lien de l\'image (Cloudinary…) ou un chemin comme /images/photo.png'),
             Forms\Components\Toggle::make('is_visible')
                 ->label('Visible sur le site')
                 ->default(true),
@@ -51,9 +51,9 @@ class TestimonialResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('photo')
+                Tables\Columns\TextColumn::make('photo')
                     ->label('Photo')
-                    ->circular(),
+                    ->limit(40),
                 Tables\Columns\TextColumn::make('author_name')
                     ->label('Auteur')
                     ->searchable(),

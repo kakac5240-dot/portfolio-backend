@@ -4,11 +4,11 @@ namespace App\Models;
 
 use App\Models\Concerns\Displayable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Concerns\HasMediaUrls;
 
 class Project extends Model
 {
-    use Displayable;
+    use Displayable, HasMediaUrls;
 
     protected $fillable = [
         'title',
@@ -28,6 +28,6 @@ class Project extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        return $this->image ? Storage::disk('public')->url($this->image) : null;
+        return $this->mediaUrl($this->image);
     }
 }

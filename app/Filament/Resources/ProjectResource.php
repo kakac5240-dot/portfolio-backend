@@ -33,10 +33,10 @@ class ProjectResource extends Resource
                 ->label('Description')
                 ->rows(4)
                 ->columnSpanFull(),
-            Forms\Components\FileUpload::make('image')
-                ->label('Image')
-                ->image()
-                ->directory('projects'),
+            Forms\Components\TextInput::make('image')
+                ->label('Image (lien)')
+                ->maxLength(255)
+                ->helperText('Colle le lien de l\'image (Cloudinary…) ou un chemin comme /images/photo.png'),
             Forms\Components\TextInput::make('demo_url')
                 ->label('Lien de la démo')
                 ->url()
@@ -55,9 +55,9 @@ class ProjectResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('image')
+                Tables\Columns\TextColumn::make('image')
                     ->label('Image')
-                    ->circular(),
+                    ->limit(40),
                 Tables\Columns\TextColumn::make('title')
                     ->label('Titre')
                     ->searchable(),

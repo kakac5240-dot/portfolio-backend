@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Concerns\HasMediaUrls;
 
 class Profile extends Model
 {
+    use HasMediaUrls;
+
     protected $fillable = [
         'first_name',
         'full_name',
@@ -29,11 +31,11 @@ class Profile extends Model
 
     public function getPhotoUrlAttribute(): ?string
     {
-        return $this->photo ? Storage::disk('public')->url($this->photo) : null;
+        return $this->mediaUrl($this->photo);
     }
 
     public function getCvUrlAttribute(): ?string
     {
-        return $this->cv_path ? Storage::disk('public')->url($this->cv_path) : null;
+        return $this->mediaUrl($this->cv_path);
     }
 }
